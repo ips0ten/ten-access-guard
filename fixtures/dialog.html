@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dialog return fixture</title>
+<button id="first">Open first image</button>
+<button id="second">Open second image</button>
+<dialog aria-labelledby="title">
+  <h2 id="title">Image details</h2>
+  <button id="next" autofocus>Next image</button>
+  <form method="dialog"><button id="close">Close</button></form>
+</dialog>
+<script type="module">
+  const broken = new URL(location.href).searchParams.has('broken');
+  const viewer = document.querySelector('dialog');
+  let opener;
+  for (const button of document.querySelectorAll('body > button')) {
+    button.addEventListener('click', () => { opener = button; viewer.showModal(); });
+  }
+  viewer.addEventListener('close', () => {
+    if (broken) document.querySelector('#first').focus();
+    else opener.focus();
+    viewer.dataset.settled = "yes";
+  });
+</script>
+</html>

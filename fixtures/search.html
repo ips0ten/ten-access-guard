@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>تجربة تحديث البحث</title>
+<label id="query-label" for="query">بحث</label>
+<div id="field"><input id="query" value="بحر فلسطين" aria-labelledby="query-label"></div>
+<button id="refresh">تحديث النتائج</button>
+<output id="done" hidden>تم التحديث</output>
+<script type="module">
+  const field = document.querySelector('#field');
+  const done = document.querySelector('#done');
+  const broken = new URL(location.href).searchParams.has('broken');
+  let finish;
+  const response = new Promise(resolve => { finish = resolve; });
+  // The test resolves a synthetic response. No timers or real network.
+  window.finishFixtureRequest = finish;
+  let pending = false;
+  field.addEventListener('keydown', async event => {
+    if (event.key !== 'Enter' || pending) return;
+    pending = true;
+    const input = event.target;
+    await response;
+    const shouldRestore = document.activeElement === input;
+    const { selectionStart, selectionEnd, selectionDirection } = input;
+    const replacement = input.cloneNode();
+    replacement.value = input.value;
+    field.replaceChildren(replacement);
+    if (shouldRestore) {
+      replacement.focus();
+      replacement.setSelectionRange(selectionStart, selectionEnd, broken ? 'forward' : selectionDirection);
+    }
+    done.hidden = false;
+  });
+</script>
+</html>

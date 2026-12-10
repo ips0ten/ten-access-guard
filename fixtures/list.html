@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Filtered list fixture</title>
+<label><input id="filter" type="checkbox" checked> In stock</label>
+<ul aria-label="Current items">
+  <li id="blue">Blue mug <button id="remove-blue">Remove blue mug</button></li>
+  <li id="green">Green mug <button id="remove-green">Remove green mug</button></li>
+</ul>
+<script type="module">
+  const broken = new URL(location.href).searchParams.has('broken');
+  const filter = document.querySelector('#filter');
+  document.querySelector('ul').addEventListener('click', ({ target }) => {
+    if (!target.matches('button')) return;
+    const wasFocused = target === document.activeElement;
+    target.closest('li').remove();
+    if (wasFocused && !broken) filter.focus();
+  });
+</script>
+</html>

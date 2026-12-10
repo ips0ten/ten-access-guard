@@ -1,0 +1,25 @@
+{
+  "name": "ten-access-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small, runner-neutral receipts for keyboard focus and text selection regressions",
+  "type": "module",
+  "exports": "./src/focus.mjs",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/focus.test.mjs",
+    "test:browser": "e2e run",
+    "test:gate": "node tests/gate.mjs",
+    "test:portable": "node tests/portable.mjs"
+  },
+  "devDependencies": {
+    "@e2e-dev/web": "0.17.2",
+    "e2e": "0.26.1",
+    "playwright-core": "1.65.1"
+  }
+}

@@ -1,0 +1,35 @@
+# Validation
+
+Each example is original and models one independently reported focus problem.
+Its corrected and deliberately defective implementations use the same test and
+input. A single final focus assertion still passes on the search mutant; the
+extra receipt shows that the range remains `2..6` but `backward` became `forward`.
+
+| Fixture | Defect injected | Report field |
+| --- | --- | --- |
+| Arabic RTL search | Direction reset after async replacement | `after.selection` |
+| Filtered list | Removed focused second button without moving focus | `after.focus`, `after.target` |
+| Native dialog | Returned to the first button instead of the actual second opener | `after.target` |
+
+Controls: moving away while the search is pending must not steal focus;
+pressing Tab from the dialog's initial control must stay inside. The list test
+also confirms the first item remains. All controls pass in both fixture modes.
+
+The little helper is the same across the three surfaces: only CSS targets,
+expected states and test actions differ. Playwright itself can assert these
+conditions with hand-written observations; the advantage here is a consistent,
+minimal JSON receipt across tests and runners, not wider coverage by default.
+No real user data, external browser pages or usage metrics were involved.
+
+## Verification snapshot
+
+Node.js 24.22.3, Linux, Chromium 143.0.7499.0, e2e 0.26.1 and its web engine
+0.17.2. Eight Node tests passed. The [e2e gate](../evidence/e2e-gate.json) passed
+all ten corrected checks at 390 and 1280 CSS pixels, identified the three
+injected defects at both widths, and kept four unaffected control checks green.
+Here is a [direction-only failure receipt](../evidence/example-rtl-receipt.json).
+
+The independent [Playwright-core 1.65.1 smoke run](../evidence/playwright-chromium.json)
+reused the same module for Arabic search and item removal: both correct cases
+passed and both deliberate faults were recognized. This snapshot does not
+establish Firefox, Safari, native screen reader or production compatibility.

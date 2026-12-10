@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "counts": {
+    "corrected": 10,
+    "injectedFaultsDetected": 6,
+    "mutantControlsPassing": 4
+  },
+  "verdicts": [
+    {
+      "mode": "fixed",
+      "id": "dialog-return-second",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "dialog-return-second",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "dialog-tab-inside",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "dialog-tab-inside",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "list-remove-second",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "list-remove-second",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "rtl-search-leave",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "rtl-search-leave",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "rtl-search-replace",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "fixed",
+      "id": "rtl-search-replace",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "broken",
+      "id": "dialog-return-second",
+      "width": 390,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "target",
+          "expected": "second",
+          "observed": "first"
+        }
+      ]
+    },
+    {
+      "mode": "broken",
+      "id": "dialog-return-second",
+      "width": 1280,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "target",
+          "expected": "second",
+          "observed": "first"
+        }
+      ]
+    },
+    {
+      "mode": "broken",
+      "id": "dialog-tab-inside",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "broken",
+      "id": "dialog-tab-inside",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "broken",
+      "id": "list-remove-second",
+      "width": 390,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "focus",
+          "expected": "named",
+          "observed": "document"
+        },
+        {
+          "checkpoint": "after",
+          "field": "target",
+          "expected": "filter",
+          "observed": null
+        }
+      ]
+    },
+    {
+      "mode": "broken",
+      "id": "list-remove-second",
+      "width": 1280,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "focus",
+          "expected": "named",
+          "observed": "document"
+        },
+        {
+          "checkpoint": "after",
+          "field": "target",
+          "expected": "filter",
+          "observed": null
+        }
+      ]
+    },
+    {
+      "mode": "broken",
+      "id": "rtl-search-leave",
+      "width": 390,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "broken",
+      "id": "rtl-search-leave",
+      "width": 1280,
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "mode": "broken",
+      "id": "rtl-search-replace",
+      "width": 390,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "selection",
+          "expected": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          },
+          "observed": {
+            "start": 2,
+            "end": 6,
+            "direction": "forward"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "broken",
+      "id": "rtl-search-replace",
+      "width": 1280,
+      "pass": false,
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "selection",
+          "expected": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          },
+          "observed": {
+            "start": 2,
+            "end": 6,
+            "direction": "forward"
+          }
+        }
+      ]
+    }
+  ]
+}
