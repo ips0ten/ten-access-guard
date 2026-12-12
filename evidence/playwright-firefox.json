@@ -1,0 +1,190 @@
+{
+  "engine": "firefox",
+  "version": "159.0",
+  "results": [
+    {
+      "broken": false,
+      "schema": 1,
+      "id": "rtl-search-replace",
+      "action": "enter",
+      "pass": true,
+      "expected": {
+        "before": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        },
+        "after": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        }
+      },
+      "observed": {
+        "before": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        },
+        "after": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "broken": false,
+      "schema": 1,
+      "id": "list-remove-second",
+      "action": "enter",
+      "pass": true,
+      "expected": {
+        "before": {
+          "focus": "named",
+          "target": "remove-green"
+        },
+        "after": {
+          "focus": "named",
+          "target": "filter"
+        }
+      },
+      "observed": {
+        "before": {
+          "focus": "named",
+          "target": "remove-green",
+          "selection": null
+        },
+        "after": {
+          "focus": "named",
+          "target": "filter",
+          "selection": null
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "broken": true,
+      "schema": 1,
+      "id": "rtl-search-replace",
+      "action": "enter",
+      "pass": false,
+      "expected": {
+        "before": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        },
+        "after": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        }
+      },
+      "observed": {
+        "before": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          }
+        },
+        "after": {
+          "focus": "named",
+          "target": "query",
+          "selection": {
+            "start": 2,
+            "end": 6,
+            "direction": "forward"
+          }
+        }
+      },
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "selection",
+          "expected": {
+            "start": 2,
+            "end": 6,
+            "direction": "backward"
+          },
+          "observed": {
+            "start": 2,
+            "end": 6,
+            "direction": "forward"
+          }
+        }
+      ]
+    },
+    {
+      "broken": true,
+      "schema": 1,
+      "id": "list-remove-second",
+      "action": "enter",
+      "pass": false,
+      "expected": {
+        "before": {
+          "focus": "named",
+          "target": "remove-green"
+        },
+        "after": {
+          "focus": "named",
+          "target": "filter"
+        }
+      },
+      "observed": {
+        "before": {
+          "focus": "named",
+          "target": "remove-green",
+          "selection": null
+        },
+        "after": {
+          "focus": "document",
+          "target": null,
+          "selection": null
+        }
+      },
+      "mismatches": [
+        {
+          "checkpoint": "after",
+          "field": "focus",
+          "expected": "named",
+          "observed": "document"
+        },
+        {
+          "checkpoint": "after",
+          "field": "target",
+          "expected": "filter",
+          "observed": null
+        }
+      ]
+    }
+  ]
+}
