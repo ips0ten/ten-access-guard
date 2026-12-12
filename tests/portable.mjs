@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium, firefox } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 import { captureFocus, compareFocus } from '../src/focus.mjs';
 
 const engine = process.env.PLAYWRIGHT_ENGINE ?? 'chromium';
-const kind = { chromium, firefox }[engine];
-if (!kind) throw new Error('Choose chromium or firefox');
+const engines = new Map([['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]);
+const kind = engines.get(engine);
+if (!kind) throw new Error('Choose chromium, firefox, or webkit');
 const executablePath = process.env.PLAYWRIGHT_BROWSER_BIN;
 const scoped = process.env.E2E_ISOLATED_NO_SANDBOX === '1';
 const browser = await kind.launch({ executablePath, ...(engine === 'chromium'

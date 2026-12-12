@@ -45,3 +45,13 @@ The [Firefox receipt](../evidence/playwright-firefox.json) shows the `2..6`
 selection stayed backward after a correct refresh and became forward in the
 deliberately broken case. The Chromium smoke test and ten corrected e2e checks
 also passed. These are not Safari or native assistive technology tests.
+
+### WebKit portability follow-up
+
+The pinned Playwright-core 1.65.1 and headless WebKit 27.2 (Linux WPE)
+passed the two unchanged portable cases and caught both injected faults.
+Two runs produced identical [receipts](../evidence/playwright-webkit.json):
+the Arabic search preserved a backward selection at offsets `2..6` (forward
+in the fault case), and second-item removal moved focus to the filter (document
+focus in the fault case). This is engine coverage, not a Safari, physical
+keyboard, or native assistive-technology test.

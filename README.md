@@ -84,9 +84,12 @@ For an existing disposable Chromium, set `CHROMIUM_BIN` when running the e2e
 gate and `PLAYWRIGHT_BROWSER_BIN` for the Playwright smoke test. `PLAYWRIGHT_ENGINE=firefox`
 selects Firefox for the portability test. To use the pinned Firefox build, run
 `npm exec -- playwright-core install firefox`, then
-`PLAYWRIGHT_ENGINE=firefox npm run test:portable`. Only in an isolated environment that
-cannot run a Chromium sandbox, set `E2E_ISOLATED_NO_SANDBOX=1` explicitly;
-never use that mode on untrusted pages. The gate runs a loopback fixture server,
+`PLAYWRIGHT_ENGINE=firefox npm run test:portable`. For the pinned WebKit build,
+run `npm exec -- playwright-core install webkit`, then
+`PLAYWRIGHT_ENGINE=webkit npm run test:portable`. This checks Playwright WebKit,
+not Safari. Only in an isolated environment that cannot run a Chromium sandbox,
+set `E2E_ISOLATED_NO_SANDBOX=1` explicitly; never use that mode on untrusted
+pages. The gate runs a loopback fixture server,
 reports a successful exit only when fixed and intentionally broken cases
 behave as expected, and saves structured receipts under `.evidence/`.
 
