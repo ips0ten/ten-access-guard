@@ -33,3 +33,25 @@ The independent [Playwright-core 1.65.1 smoke run](../evidence/playwright-chromi
 reused the same module for Arabic search and item removal: both correct cases
 passed and both deliberate faults were recognized. This snapshot does not
 establish Firefox, Safari, native screen reader or production compatibility.
+
+### Firefox portability follow-up
+
+With the pinned Playwright-core 1.65.1 and Firefox 159.0 on Linux, the previous
+smoke test stopped at the first navigation with `NS_ERROR_OFFLINE`. The revised
+test fulfills only its synthetic fixture routes and aborts other page requests,
+rather than setting the whole browser context offline. The same test passed
+both corrected cases and caught both injected faults in two identical runs.
+The [Firefox receipt](../evidence/playwright-firefox.json) shows the `2..6`
+selection stayed backward after a correct refresh and became forward in the
+deliberately broken case. The Chromium smoke test and ten corrected e2e checks
+also passed. These are not Safari or native assistive technology tests.
+
+### WebKit portability follow-up
+
+The pinned Playwright-core 1.65.1 and headless WebKit 27.2 (Linux WPE)
+passed the two unchanged portable cases and caught both injected faults.
+Two runs produced identical [receipts](../evidence/playwright-webkit.json):
+the Arabic search preserved a backward selection at offsets `2..6` (forward
+in the fault case), and second-item removal moved focus to the filter (document
+focus in the fault case). This is engine coverage, not a Safari, physical
+keyboard, or native assistive-technology test.
