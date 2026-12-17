@@ -93,6 +93,13 @@ pages. The gate runs a loopback fixture server,
 reports a successful exit only when fixed and intentionally broken cases
 behave as expected, and saves structured receipts under `.evidence/`.
 
+Run the separate [nested-dialog fixture](tests/nested-dialog-chromium.mjs) with
+`node tests/nested-dialog-chromium.mjs` after installing the development
+dependencies and Chromium as shown above. To use an existing Chromium, set
+`PLAYWRIGHT_BROWSER_BIN`. Verified on Linux Chromium, this fixture checks focus
+after each Escape and catches a wrong inner-dialog focus return even when final
+focus is correct. It is not run by `npm test` or the portable smoke test.
+
 ## Where it came from
 
 [Omnix #9](https://github.com/bibek200620/Omnix-App/issues/9) describes selection
