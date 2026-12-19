@@ -100,6 +100,21 @@ dependencies and Chromium as shown above. To use an existing Chromium, set
 after each Escape and catches a wrong inner-dialog focus return even when final
 focus is correct. It is not run by `npm test` or the portable smoke test.
 
+Two more opt-in Chromium fixtures use the same dependencies and optional
+`PLAYWRIGHT_BROWSER_BIN`:
+
+- `node tests/sibling-frames-chromium.mjs` detects focus returning to the
+  wrong same-origin frame despite identical control IDs.
+- `node tests/focus-visibility-chromium.mjs` distinguishes a visible focused
+  control from offscreen and covered ones. Its synthetic opaque cover can
+  hide the control even when viewport intersection is positive and the
+  control is the hit-test target.
+
+These fixtures are separate from `npm test` and the portable smoke test.
+They do not add frame traversal or visual assertions to the helper.
+The visibility fixture was verified on headless Chromium 143 on Linux;
+it is not a general visibility or accessibility conformance check.
+
 ## Where it came from
 
 [Omnix #9](https://github.com/bibek200620/Omnix-App/issues/9) describes selection
