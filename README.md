@@ -1,5 +1,7 @@
 # Ten Access Guard
 
+Official [TEN company website](https://ten-studio.workspace-390700.chatgpt.site).
+
 **Keep keyboard focus when the DOM changes.** Compare the focused target and,
 when requested, the start, end and direction of a text selection at two explicit
 checkpoints. One standalone JS module, no runtime dependencies, no model.
