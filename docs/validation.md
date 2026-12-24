@@ -55,3 +55,28 @@ the Arabic search preserved a backward selection at offsets `2..6` (forward
 in the fault case), and second-item removal moved focus to the filter (document
 focus in the fault case). This is engine coverage, not a Safari, physical
 keyboard, or native assistive-technology test.
+
+### Explicit opaque focus boundaries
+
+A synthetic closed-shadow fixture with two native buttons changed internal
+focus from `a` to `b` while the outer document still reported the same host.
+The unmarked host assertion passed even though the internal focus changed.
+Declaring the host alias as an `opaqueTargets` entry makes both snapshots
+`unsupported` and prevents that false pass. Direct host focus is also
+intentionally unsupported when marked; an unmarked host, an ordinary button,
+and an open-shadow boundary remain unchanged. A malformed or unknown alias
+is rejected.
+
+On Linux with Node 24.24.0, Playwright-core 1.65.1 and Chromium Headless Shell
+158.0.8127.0 supplied by the pinned npm package `@sparticuz/chromium@158.0.1`
+(no runtime dependency), the new fixture failed against the unmodified
+module and passed against the opt-in version. Two consecutive runs produced
+identical [receipts](../evidence/closed-shadow-chromium.json). The regular
+portable Chromium smoke test also passed two corrected cases and caught
+two injected faults. No Firefox, WebKit, physical keyboard, or native
+assistive-technology behavior was tested in this follow-up.
+Reproduce with `PLAYWRIGHT_BROWSER_BIN=/path/to/chromium node tests/closed-shadow-chromium.mjs`.
+The fixture models the focus retargeting defined by the
+[HTML Standard](https://html.spec.whatwg.org/multipage/interaction.html)
+and the closed-root getter in the
+[DOM Standard](https://dom.spec.whatwg.org/#dom-element-shadowroot).

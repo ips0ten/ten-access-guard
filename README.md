@@ -60,7 +60,13 @@ focus check, a keyboard trap audit, or a screen reader test. It covers
 light-DOM focus in the current document and supported input/textarea types.
 Iframes, shadow trees (including closed roots), `contenteditable`, browser
 chrome, virtual focus such as `aria-activedescendant`, and native assistive
-technology are outside scope. Use plain [Playwright focus assertions](https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused)
+technology are outside scope. For a known opaque focus boundary (such as a
+closed-shadow host), explicitly declare its static alias in `opaqueTargets`:
+`{ targets: { host: "#host" }, opaqueTargets: ["host"] }`. The alias must
+be declared in `targets`. When the marked host is active, the receipt returns
+`unsupported`, including when the host itself has focus. This is opt-in; the
+helper cannot infer a closed root or detect its internal focus changes. Unmarked
+closed hosts can still appear as ordinary named focus. Use plain [Playwright focus assertions](https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused)
 for a one-off check, [KeyTrail](https://github.com/PerchAnton/keytrail) for
 prebuilt Playwright dialog, tabs or form-error journeys, and manual checks plus
 an accessibility scanner for wider coverage.
@@ -99,6 +105,8 @@ dependencies and Chromium as shown above. To use an existing Chromium, set
 `PLAYWRIGHT_BROWSER_BIN`. Verified on Linux Chromium, this fixture checks focus
 after each Escape and catches a wrong inner-dialog focus return even when final
 focus is correct. It is not run by `npm test` or the portable smoke test.
+
+The separate closed-shadow fixture, `PLAYWRIGHT_BROWSER_BIN=/path/to/chromium node tests/closed-shadow-chromium.mjs`, demonstrates the opt-in boundary and unaffected controls.
 
 Two more opt-in Chromium fixtures use the same dependencies and optional
 `PLAYWRIGHT_BROWSER_BIN`:
