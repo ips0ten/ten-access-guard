@@ -80,3 +80,43 @@ The fixture models the focus retargeting defined by the
 [HTML Standard](https://html.spec.whatwg.org/multipage/interaction.html)
 and the closed-root getter in the
 [DOM Standard](https://dom.spec.whatwg.org/#dom-element-shadowroot).
+
+### Pull request browser matrix
+
+The [portable focus review workflow](../.github/workflows/access-review.yml)
+checks the exact head of same-repository pull requests targeting `stable`,
+on separate standard Ubuntu 22.04 runners for Chromium, Firefox and WebKit.
+It pins Node 24.24.0 and uses the existing lockfile (Playwright-core 1.65.1).
+No deployment, credentials persistence, or paid runners are configured. Each
+job must pass the unit suite, the existing portable two-fixture smoke test
+(both correct and deliberately defective cases) and the closed-shadow fixture.
+Failures are not suppressed; the other matrix jobs continue if one fails.
+
+To reproduce on supported Linux with Node 24.24.0, select one engine:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+export PLAYWRIGHT_ENGINE=firefox  # or chromium or webkit
+./node_modules/.bin/playwright-core install --with-deps "$PLAYWRIGHT_ENGINE"
+npm run test:portable
+node tests/closed-shadow-chromium.mjs
+```
+
+The historical closed-shadow script filename and its default Chromium
+invocation are retained; `PLAYWRIGHT_ENGINE` now accepts all three engines.
+Assertions and the receipt schema are unchanged. The tests fulfill only
+synthetic fixture URLs and abort other page requests. The
+`serviceWorkers: 'block'` context option is kept as recommended for routing
+by [Playwright](https://playwright.dev/docs/api/class-browsercontext#browser-context-route);
+its service-worker inspection API is Chromium-only, and these fixtures do
+not register service workers.
+
+For this follow-up, the existing local Chromium 158 headless shell was tested
+using the sandbox and a pinned Playwright-core 1.65.1 installation. The
+configured matrix browsers are a separate check: the pinned Playwright browser
+binaries were not installed in this local environment, and the hosted matrix
+has not been verified here. A job's actual version and results belong to its
+logs; do not infer a successful run from the workflow definition. This matrix
+does not exercise Safari, Firefox/WebKit on other operating systems, native
+assistive technology, the e2e runner or real customer pages.

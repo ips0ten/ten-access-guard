@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 import { captureFocus, compareFocus } from '../src/focus.mjs';
 
-const browser = await chromium.launch({
+// Keep the original filename, default engine and receipt schema for existing users.
+const engine = process.env.PLAYWRIGHT_ENGINE ?? 'chromium';
+const engines = new Map([['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]);
+const kind = engines.get(engine);
+if (!kind) throw new Error('Choose chromium, firefox, or webkit');
+const browser = await kind.launch({
   executablePath: process.env.PLAYWRIGHT_BROWSER_BIN,
-  chromiumSandbox: process.env.E2E_ISOLATED_NO_SANDBOX !== '1',
-  args: ['--disable-background-networking'],
+  ...(engine === 'chromium'
+    ? { chromiumSandbox: process.env.E2E_ISOLATED_NO_SANDBOX !== '1', args: ['--disable-background-networking'] }
+    : {}),
 });
 const targets = { host: '#host', plain: '#plain', open: '#open' };
 const marked = { targets, opaqueTargets: ['host'] };
