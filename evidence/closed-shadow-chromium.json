@@ -1,0 +1,108 @@
+{
+  "version": "158.0.8127.0",
+  "native": {
+    "a": {
+      "active": "host",
+      "inner": "a",
+      "opaque": true
+    },
+    "b": {
+      "active": "host",
+      "inner": "b",
+      "opaque": true
+    }
+  },
+  "unmarked": {
+    "schema": 1,
+    "id": "closed-host",
+    "action": "move-focus",
+    "pass": true,
+    "expected": {
+      "before": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      },
+      "after": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      }
+    },
+    "observed": {
+      "before": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      },
+      "after": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      }
+    },
+    "mismatches": []
+  },
+  "guarded": {
+    "schema": 1,
+    "id": "closed-host",
+    "action": "move-focus",
+    "pass": false,
+    "expected": {
+      "before": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      },
+      "after": {
+        "focus": "named",
+        "target": "host",
+        "selection": null
+      }
+    },
+    "observed": {
+      "before": {
+        "focus": "unsupported",
+        "target": null,
+        "selection": null
+      },
+      "after": {
+        "focus": "unsupported",
+        "target": null,
+        "selection": null
+      }
+    },
+    "mismatches": [
+      {
+        "checkpoint": "before",
+        "field": "focus",
+        "expected": "named",
+        "observed": "unsupported"
+      },
+      {
+        "checkpoint": "before",
+        "field": "target",
+        "expected": "host",
+        "observed": null
+      },
+      {
+        "checkpoint": "after",
+        "field": "focus",
+        "expected": "named",
+        "observed": "unsupported"
+      },
+      {
+        "checkpoint": "after",
+        "field": "target",
+        "expected": "host",
+        "observed": null
+      }
+    ]
+  },
+  "controls": {
+    "directHost": "unsupported",
+    "plain": "named",
+    "open": "unsupported",
+    "unknown": "rejected"
+  }
+}

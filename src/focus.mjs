@@ -1,11 +1,14 @@
 // This function is serialized by a browser runner; keep all helpers inside it.
-export function captureFocus({ targets, selectionFor = [] }) {
+export function captureFocus({ targets, selectionFor = [], opaqueTargets = [] }) {
   const entries = Object.entries(targets);
   const known = new Set(entries.map(([name]) => name));
   if (!Array.isArray(selectionFor) || selectionFor.some(name => !known.has(name))) {
     throw new TypeError('selectionFor must name declared targets');
   }
 
+  if (!Array.isArray(opaqueTargets) || opaqueTargets.some(name => !known.has(name))) {
+    throw new TypeError('opaqueTargets must name declared targets');
+  }
   const active = document.activeElement;
   let alias = null;
   for (const [name, selector] of entries) {
@@ -28,7 +31,7 @@ export function captureFocus({ targets, selectionFor = [] }) {
   if (!active || active === document.body || active === document.documentElement) {
     return { focus: 'document', target: null, selection: null };
   }
-  if (active.localName === 'iframe' || active.localName === 'frame' || active.shadowRoot?.activeElement) {
+  if (active.localName === 'iframe' || active.localName === 'frame' || active.shadowRoot?.activeElement || opaqueTargets.includes(alias)) {
     return { focus: 'unsupported', target: null, selection: null };
   }
   if (alias === null) return { focus: 'unmapped', target: null, selection: null };

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium, firefox } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 import { captureFocus, compareFocus } from '../src/focus.mjs';
 
 const engine = process.env.PLAYWRIGHT_ENGINE ?? 'chromium';
-const kind = { chromium, firefox }[engine];
-if (!kind) throw new Error('Choose chromium or firefox');
+const engines = new Map([['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]);
+const kind = engines.get(engine);
+if (!kind) throw new Error('Choose chromium, firefox, or webkit');
 const executablePath = process.env.PLAYWRIGHT_BROWSER_BIN;
 const scoped = process.env.E2E_ISOLATED_NO_SANDBOX === '1';
 const browser = await kind.launch({ executablePath, ...(engine === 'chromium'
@@ -15,11 +16,15 @@ const results = [];
 
 try {
   for (const broken of [false, true]) {
-    const ctx = await browser.newContext({ offline: true });
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
     try {
-      await ctx.route('http://fixture.test/**', async route => {
-        const name = new URL(route.request().url()).pathname;
-        if (!['/search.html', '/list.html'].includes(name)) return route.abort();
+      // Firefox rejects even intercepted navigations in offline mode. Fulfill
+      // only our synthetic fixture documents; send nothing to the network.
+      await ctx.route('**/*', async route => {
+        const { origin, pathname: name } = new URL(route.request().url());
+        if (origin !== 'http://fixture.test' || !['/search.html', '/list.html'].includes(name)) {
+          return route.abort();
+        }
         const body = await readFile(new URL('../fixtures' + name, import.meta.url));
         return route.fulfill({ contentType: 'text/html; charset=utf-8', body });
       });

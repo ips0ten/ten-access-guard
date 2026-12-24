@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assertFocus, compareFocus } from '../src/focus.mjs';
+import { assertFocus, captureFocus, compareFocus } from '../src/focus.mjs';
 
 const named = target => ({ focus: 'named', target, selection: null });
 const select = { start: 2, end: 5, direction: 'backward' };
@@ -45,4 +45,11 @@ test('only emits permitted fields even if a caller passes private input', () => 
 test('rejects malformed intervals and dynamic labels', () => {
   assert.throws(() => compareFocus(spec, good, { ...good, selection: { ...select, end: 1 } }), /Invalid selection/);
   assert.throws(() => compareFocus({ ...spec, id: 'not a static id' }, good, good), /kebab-case/);
+});
+
+test('opaqueTargets rejects malformed or undeclared aliases before reading the DOM', () => {
+  const targets = { host: '#host' };
+  for (const opaqueTargets of ['host', null, {}, [null], ['missing']]) {
+    assert.throws(() => captureFocus({ targets, opaqueTargets }), /opaqueTargets must name declared targets/);
+  }
 });

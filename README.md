@@ -60,7 +60,13 @@ focus check, a keyboard trap audit, or a screen reader test. It covers
 light-DOM focus in the current document and supported input/textarea types.
 Iframes, shadow trees (including closed roots), `contenteditable`, browser
 chrome, virtual focus such as `aria-activedescendant`, and native assistive
-technology are outside scope. Use plain [Playwright focus assertions](https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused)
+technology are outside scope. For a known opaque focus boundary (such as a
+closed-shadow host), explicitly declare its static alias in `opaqueTargets`:
+`{ targets: { host: "#host" }, opaqueTargets: ["host"] }`. The alias must
+be declared in `targets`. When the marked host is active, the receipt returns
+`unsupported`, including when the host itself has focus. This is opt-in; the
+helper cannot infer a closed root or detect its internal focus changes. Unmarked
+closed hosts can still appear as ordinary named focus. Use plain [Playwright focus assertions](https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused)
 for a one-off check, [KeyTrail](https://github.com/PerchAnton/keytrail) for
 prebuilt Playwright dialog, tabs or form-error journeys, and manual checks plus
 an accessibility scanner for wider coverage.
@@ -82,11 +88,40 @@ If Linux lacks browser system libraries, see
 [Playwright's browser install guide](https://playwright.dev/docs/browsers).
 For an existing disposable Chromium, set `CHROMIUM_BIN` when running the e2e
 gate and `PLAYWRIGHT_BROWSER_BIN` for the Playwright smoke test. `PLAYWRIGHT_ENGINE=firefox`
-selects Firefox for the portability test. Only in an isolated environment that
-cannot run a Chromium sandbox, set `E2E_ISOLATED_NO_SANDBOX=1` explicitly;
-never use that mode on untrusted pages. The gate runs a loopback fixture server,
+selects Firefox for the portability test. To use the pinned Firefox build, run
+`npm exec -- playwright-core install firefox`, then
+`PLAYWRIGHT_ENGINE=firefox npm run test:portable`. For the pinned WebKit build,
+run `npm exec -- playwright-core install webkit`, then
+`PLAYWRIGHT_ENGINE=webkit npm run test:portable`. This checks Playwright WebKit,
+not Safari. Only in an isolated environment that cannot run a Chromium sandbox,
+set `E2E_ISOLATED_NO_SANDBOX=1` explicitly; never use that mode on untrusted
+pages. The gate runs a loopback fixture server,
 reports a successful exit only when fixed and intentionally broken cases
 behave as expected, and saves structured receipts under `.evidence/`.
+
+Run the separate [nested-dialog fixture](tests/nested-dialog-chromium.mjs) with
+`node tests/nested-dialog-chromium.mjs` after installing the development
+dependencies and Chromium as shown above. To use an existing Chromium, set
+`PLAYWRIGHT_BROWSER_BIN`. Verified on Linux Chromium, this fixture checks focus
+after each Escape and catches a wrong inner-dialog focus return even when final
+focus is correct. It is not run by `npm test` or the portable smoke test.
+
+The separate closed-shadow fixture, `PLAYWRIGHT_BROWSER_BIN=/path/to/chromium node tests/closed-shadow-chromium.mjs`, demonstrates the opt-in boundary and unaffected controls.
+
+Two more opt-in Chromium fixtures use the same dependencies and optional
+`PLAYWRIGHT_BROWSER_BIN`:
+
+- `node tests/sibling-frames-chromium.mjs` detects focus returning to the
+  wrong same-origin frame despite identical control IDs.
+- `node tests/focus-visibility-chromium.mjs` distinguishes a visible focused
+  control from offscreen and covered ones. Its synthetic opaque cover can
+  hide the control even when viewport intersection is positive and the
+  control is the hit-test target.
+
+These fixtures are separate from `npm test` and the portable smoke test.
+They do not add frame traversal or visual assertions to the helper.
+The visibility fixture was verified on headless Chromium 143 on Linux;
+it is not a general visibility or accessibility conformance check.
 
 ## Where it came from
 
